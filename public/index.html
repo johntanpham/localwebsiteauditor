@@ -448,10 +448,7 @@
       <p class="lede reveal">Send a few details and I will reply within 48 hours with an honest, detailed audit.</p>
       <div class="reach reveal"><a href="tel:+17146228820">714-622-8820</a><a href="mailto:john@localwebsiteauditor.com">john@localwebsiteauditor.com</a></div>
     </div>
-    <form class="reveal" action="https://formsubmit.co/john@localwebsiteauditor.com" method="POST">
-      <input type="hidden" name="_subject" value="New audit request">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="true">
+    <form class="reveal" action="/contact" method="POST">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Business name<input name="business" required autocomplete="organization"></label>
@@ -467,6 +464,7 @@
         </select>
       </label>
       <button class="cta" type="submit">Request my audit <i aria-hidden="true">→</i></button>
+      <p id="formNote" role="status" aria-live="polite" hidden style="margin:14px 0 0;font-size:15px;line-height:1.5"></p>
     </form>
   </div>
 </section>
@@ -681,6 +679,25 @@
     return cleanup;
   });
   addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+<script>
+(function(){
+  try{
+    var s=new URLSearchParams(location.search).get("form");
+    if(!s)return;
+    var n=document.getElementById("formNote");
+    if(!n)return;
+    var m={
+      sent:"Thanks. Your request is in and I will call you back soon.",
+      missing:"Please fill in your name, business, phone and what you need, then send it again.",
+      error:"Something went wrong on my end. Please call or text 714-622-8820 and I will take care of it."
+    };
+    if(!m[s])return;
+    n.textContent=m[s];
+    n.hidden=false;
+    if(history.replaceState)history.replaceState(null,"",location.pathname+"#contact");
+  }catch(e){}
 })();
 </script>
 </body>
