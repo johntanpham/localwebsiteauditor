@@ -262,6 +262,18 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important; animation:none !important}
   }
+
+.pricing{margin-top:64px}
+.pricing .p-note{font:500 13px/1.5 var(--mono); letter-spacing:.07em; text-transform:uppercase; opacity:.75; margin:0 0 20px}
+.p-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.p-card{background:rgba(255,253,253,.55); border:1px solid rgba(35,35,35,.16); border-radius:14px; padding:30px 30px 26px}
+.p-card h3{font-size:clamp(22px,2vw,28px); margin:0 0 10px}
+.p-price{font:600 clamp(26px,2.6vw,36px)/1.1 var(--display,inherit); margin:0 0 12px; color:var(--forest)}
+.p-price small{font-size:.5em; font-weight:500; opacity:.7}
+.p-card p{margin:0 0 10px; line-height:1.55}
+.p-bonus{margin-top:16px; padding-top:16px; border-top:1px solid rgba(35,35,35,.16); font-size:.95em}
+.p-bonus b{font-weight:600}
+@media (max-width:760px){.p-grid{grid-template-columns:1fr}.p-card{padding:24px 22px 20px}}
 </style>
 <script>
   // Loader failsafe: never block the page
@@ -391,6 +403,22 @@
     <a class="row reveal" href="#contact"><span class="mono">04</span><h3>Listings and citations</h3><p>Consistent name, address and phone across the directories Google trusts.</p><span class="arrow" aria-hidden="true">↗</span></a>
     <a class="row reveal" href="#contact"><span class="mono">05</span><h3>Video and animation</h3><p>Short clips that show your work and explain what you do in seconds.</p><span class="arrow" aria-hidden="true">↗</span></a>
     <a class="row reveal" href="#contact"><span class="mono">06</span><h3>Lead generation</h3><p>Forms and call buttons placed where people decide, with the leads sent to you.</p><span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="pricing reveal" id="pricing">
+    <p class="p-note">★ Starting prices</p>
+    <div class="p-grid">
+      <div class="p-card">
+        <h3>Full website build</h3>
+        <p class="p-price">$500 <small>setup</small> + $99<small>/month</small></p>
+        <p>A complete site built for you: service pages, location pages, galleries, About, Contact and a blog.</p>
+      </div>
+      <div class="p-card">
+        <h3>Optimizer Ranking Package</h3>
+        <p class="p-price">$499<small>/month</small></p>
+        <p>Work on your Google Business Profile, Google rankings, 5-star reviews and AI search visibility, with your website included.</p>
+        <p class="p-bonus"><b>Pay up front and get bonus months.</b> Pay for 5 months and get 6. Pay for 10 and get 12.</p>
+      </div>
+    </div>
   </div>
 </section>
 
